@@ -1,0 +1,62 @@
+// =============================================
+// Блок: nav (главное меню в шапке)
+// =============================================
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.nav {
+  &__list {
+    @include list-reset;
+    display: flex;
+    flex-wrap: wrap;
+
+    @include media(lg) {
+      gap: 16px 40px;
+    }
+
+    @include media(md) {
+      justify-content: center;
+      gap: 12px 28px;
+    }
+  }
+
+  // Ширина пункта = расстояние до следующего пункта в макете
+  &__item {
+    flex-shrink: 0;
+
+    &:nth-child(1) {
+      width: 149px;
+    }
+
+    &:nth-child(2) {
+      width: 150px;
+    }
+
+    &:nth-child(3) {
+      width: 142px;
+    }
+
+    &:nth-child(4) {
+      width: 134px;
+    }
+
+    &:nth-child(5) {
+      width: 93px;
+    }
+
+    // На узких экранах ширины снимаются, работает gap списка
+    @include media(lg) {
+      &:nth-child(n) {
+        width: auto;
+      }
+    }
+  }
+
+  // Текущая страница в макете не выделяется
+  &__link {
+    font-size: 20px;
+    color: $color-link;
+
+    @include hover(color, $color-hover);
+  }
+}

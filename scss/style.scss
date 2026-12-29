@@ -1,0 +1,29 @@
+
+
+// Основа
+@use 'base';
+
+// Общие компоненты
+@use 'components/buttons';
+@use 'components/forms';
+@use 'components/cards';
+
+// Шапка и подвал
+@use 'components/header';
+@use 'components/nav';
+@use 'components/footer';
+
+// Секции страниц
+@use 'components/hero';
+@use 'components/advantages';
+@use 'components/promo';
+@use 'components/services';
+@use 'components/about';
+@use 'components/features';
+@use 'components/steps';
+@use 'components/contacts';
+
+// Страница 404
+@use 'components/not-found';
+
+@use 'adaptive';

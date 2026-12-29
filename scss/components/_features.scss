@@ -1,0 +1,100 @@
+// =============================================
+// Блок: features (преимущества на странице «О нас», 746px)
+// =============================================
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.features {
+  @include media(md) {
+    padding-bottom: 40px;
+  }
+
+  &__inner {
+    display: grid;
+    grid-template-columns: 561px 1fr;
+    align-items: start;
+    column-gap: 171px;
+
+    @include media(lg) {
+      grid-template-columns: 1fr 1fr;
+      column-gap: 60px;
+    }
+
+    @include media(md) {
+      grid-template-columns: 1fr;
+      row-gap: 48px;
+    }
+  }
+
+  &__gallery {
+    display: grid;
+    gap: 38px;
+  }
+
+  &__image {
+    width: 100%;
+    height: 354px;
+    object-fit: cover;
+    border-radius: $radius-card;
+
+    // Верхнее фото в макете на 3px левее
+    &:first-child {
+      margin-left: -3px;
+
+      @include media(md) {
+        margin-left: 0;
+      }
+    }
+
+    @include media(sm) {
+      height: 220px;
+    }
+  }
+
+  &__list {
+    @include list-reset;
+    display: grid;
+    gap: 54px;
+    margin-top: 49px;
+
+    @include media(md) {
+      margin-top: 0;
+    }
+
+    @include media(sm) {
+      gap: 28px;
+    }
+  }
+
+  &__title {
+    @include heading(52px, 50px);
+
+    @include media(sm) {
+      font-size: 30px;
+      line-height: 36px;
+    }
+  }
+
+  // «Удобное расположение» в макете переносится на две строки, подпись под ним на 16px ниже и на 1px правее
+  &__item:last-child &__title {
+    max-width: 514px;
+  }
+
+  &__item:last-child &__text {
+    margin-top: 16px;
+    margin-left: 1px;
+  }
+
+  &__text {
+    margin-top: 7px;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 50px;
+    color: $color-text;
+
+    @include media(sm) {
+      font-size: 18px;
+      line-height: 28px;
+    }
+  }
+}

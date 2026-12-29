@@ -1,0 +1,94 @@
+// =============================================
+// Блок: hero (первый экран, 746px)
+// Используется на главной и на странице контактов
+// =============================================
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.hero {
+  padding: 65px 0 82px;
+
+  @include media(md) {
+    padding: 48px 0 56px;
+  }
+
+  &__inner {
+    display: grid;
+    grid-template-columns: 427px 1fr;
+    align-items: start;
+    column-gap: 23px;
+
+    @include media(md) {
+      grid-template-columns: 1fr;
+      row-gap: 32px;
+    }
+  }
+
+  &__title {
+    @include heading(52px);
+
+    @include media(sm) {
+      font-size: 36px;
+    }
+  }
+
+  // Выделенное слово в заголовке
+  &__accent {
+    display: block;
+    color: $color-primary;
+  }
+
+  &__text {
+    max-width: 418px;
+    margin-top: 46px;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 40px;
+    color: $color-text;
+
+    @include media(sm) {
+      margin-top: 24px;
+      font-size: 18px;
+      line-height: 30px;
+    }
+  }
+
+  &__button {
+    margin-top: 54px;
+
+    @include media(sm) {
+      margin-top: 32px;
+    }
+  }
+
+  &__image {
+    width: 835px;
+    aspect-ratio: 835 / 442;
+    margin-top: 63px;
+    object-fit: cover;
+
+    @include media(md) {
+      grid-row: 1;
+      justify-self: center;
+      margin: 0;
+    }
+  }
+
+  // Модификатор для страницы записи: другие отступы
+  &--booking &__text {
+    max-width: 388px;
+    margin-top: 89px;
+
+    @include media(sm) {
+      margin-top: 24px;
+    }
+  }
+
+  &--booking &__button {
+    margin-top: 154px;
+
+    @include media(sm) {
+      margin-top: 32px;
+    }
+  }
+}

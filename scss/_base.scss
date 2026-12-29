@@ -1,0 +1,68 @@
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: $font-main;
+  font-size: 20px;
+  line-height: normal;
+  color: $color-link;
+  background-color: $color-white;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+// Контейнер: 1285px контента, как в макете.
+// В макете поля 78px слева и 77px справа, поэтому левый отступ на 1px больше
+.container {
+  width: 100%;
+  max-width: $container-width + $container-padding * 2 + 1px;
+  margin: 0 auto;
+  padding: 0 $container-padding 0 ($container-padding + 1px);
+}
+
+// Основная часть страницы — светло-голубой фон
+.main {
+  background-color: $color-bg;
+}
+
+// Скрыть визуально, но оставить для скринридеров
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  border: 0;
+}

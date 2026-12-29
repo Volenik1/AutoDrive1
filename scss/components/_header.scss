@@ -1,0 +1,51 @@
+// =============================================
+// Блок: header (шапка)
+// =============================================
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.header {
+  background-color: $color-white;
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    min-height: 200px;
+
+    @include media(md) {
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 0;
+      padding-top: 24px;
+      padding-bottom: 24px;
+    }
+  }
+
+  &__logo {
+    font-size: 24px;
+    font-weight: 900;
+    color: $color-primary;
+
+    @include hover(color, $color-hover);
+  }
+
+  &__nav {
+    margin-left: auto;
+
+    @include media(md) {
+      order: 3;
+      width: 100%;
+      margin-left: 0;
+    }
+  }
+
+  &__button {
+    flex-shrink: 0;
+    margin-left: 28px;
+
+    @include media(md) {
+      margin-left: 0;
+    }
+  }
+}

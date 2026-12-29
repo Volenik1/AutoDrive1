@@ -1,0 +1,99 @@
+// =============================================
+// Блок: not-found (страница 404)
+// Те же размеры текста и кнопки, что на первом экране
+// =============================================
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.not-found {
+  padding: 65px 0 120px;
+
+  @include media(md) {
+    padding: 48px 0 72px;
+  }
+
+  &__inner {
+    display: grid;
+    grid-template-columns: 427px 1fr;
+    align-items: center;
+    column-gap: 23px;
+
+    @include media(md) {
+      grid-template-columns: 1fr;
+      row-gap: 24px;
+    }
+  }
+
+  &__title {
+    @include heading(52px);
+
+    @include media(sm) {
+      font-size: 36px;
+    }
+  }
+
+  &__text {
+    max-width: 418px;
+    margin-top: 46px;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 40px;
+    color: $color-text;
+
+    @include media(sm) {
+      margin-top: 24px;
+      font-size: 18px;
+      line-height: 30px;
+    }
+  }
+
+  &__button {
+    margin-top: 54px;
+
+    @include media(sm) {
+      margin-top: 32px;
+    }
+  }
+
+  &__links {
+    @include list-reset;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    margin-top: 40px;
+  }
+
+  &__link {
+    font-size: 20px;
+    font-weight: 500;
+    color: $color-link;
+
+    @include hover(color, $color-hover);
+  }
+
+  // Большая цифра 404
+  &__code {
+    justify-self: end;
+    margin: 0;
+    font-size: 300px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: $color-primary;
+
+    @include media(lg) {
+      font-size: 240px;
+    }
+
+    @include media(md) {
+      grid-row: 1;
+      justify-self: start;
+      font-size: 160px;
+    }
+
+    @include media(sm) {
+      font-size: 110px;
+    }
+  }
+}

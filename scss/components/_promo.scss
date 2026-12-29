@@ -1,0 +1,168 @@
+// =============================================
+// Блок: promo (акция «Скидка 15%», 600px)
+// Один блок на двух страницах, картинка меняется модификатором
+// =============================================
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.promo {
+  overflow: hidden;
+
+  &__inner {
+    position: relative;
+    min-height: 600px;
+    padding-top: 68px;
+    padding-bottom: 90px;
+
+    @include media(md) {
+      min-height: 0;
+      padding-top: 48px;
+      padding-bottom: 56px;
+    }
+  }
+
+  // В макете тексты блока стоят на 1px левее контейнера, заголовок и кнопка — на 2px
+  &__content {
+    margin-left: -1px;
+  }
+
+  &__label,
+  &__subtitle,
+  &__text {
+    font-size: 24px;
+    line-height: 40px;
+    color: $color-text-light;
+
+    @include media(sm) {
+      font-size: 18px;
+      line-height: 30px;
+    }
+  }
+
+  &__title {
+    @include heading(52px, 40px);
+    margin-top: 24px;
+    margin-left: -1px;
+
+    @include media(sm) {
+      font-size: 36px;
+    }
+  }
+
+  &__subtitle {
+    margin-top: 24px;
+  }
+
+  &__text {
+    max-width: 672px;
+    margin-top: 42px;
+
+    // На узком десктопе текст не должен заходить под картинку
+    @include media(lg) {
+      max-width: 440px;
+    }
+
+    @include media(md) {
+      max-width: 672px;
+    }
+  }
+
+  &__button {
+    margin-top: 42px;
+    margin-left: -1px;
+  }
+
+  // Картинка + бейдж «-15%» справа
+  &__visual {
+    position: absolute;
+    top: 0;
+
+    @include media(md) {
+      position: relative;
+      margin: 48px auto 0;
+    }
+
+    // Шина выходит за край контента на 22px, как в макете
+    // (right считается от внешнего края контейнера с полем 20px)
+    &--tire {
+      right: -2px;
+      width: 487px;
+      height: 600px;
+    }
+
+    // Руль заканчивается ровно по краю контента
+    &--wheel {
+      right: $container-padding;
+      width: 465px;
+      height: 528px;
+    }
+
+    @include media(sm) {
+      &--tire {
+        width: 300px;
+        height: 380px;
+      }
+
+      &--wheel {
+        width: 300px;
+        height: 320px;
+      }
+    }
+  }
+
+  &__image {
+    position: absolute;
+    object-fit: contain;
+
+    &--tire {
+      top: 0;
+      left: 87px;
+      width: 400px;
+      height: 600px;
+    }
+
+    &--wheel {
+      top: 72px;
+      left: 50px;
+      width: 415px;
+      height: 456px;
+    }
+
+    @include media(sm) {
+      &--tire {
+        left: 50px;
+        width: 250px;
+        height: 380px;
+      }
+
+      &--wheel {
+        top: 50px;
+        left: 25px;
+        width: 270px;
+        height: auto;
+      }
+    }
+  }
+
+  &__badge {
+    @include flex-center;
+    position: absolute;
+    top: 21px;
+    left: 0;
+    z-index: 1;
+    width: 173px;
+    height: 173px;
+    font-size: 36px;
+    font-weight: 700;
+    color: $color-white;
+    background-color: $color-primary;
+    border-radius: 50%;
+
+    @include media(sm) {
+      top: 10px;
+      width: 110px;
+      height: 110px;
+      font-size: 24px;
+    }
+  }
+}

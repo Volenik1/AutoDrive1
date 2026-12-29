@@ -1,0 +1,128 @@
+// =============================================
+// Блок: services (каталог «Наши услуги»)
+// =============================================
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.services {
+  padding: 61px 0 60px;
+  // В макете между шапкой и голубым блоком белая полоса 7px
+  border-top: 7px solid $color-white;
+
+  &__title {
+    @include heading(52px, 40px);
+    text-align: center;
+
+    @include media(sm) {
+      font-size: 36px;
+    }
+  }
+
+  &__search {
+    max-width: 705px;
+    margin: 64px auto 0;
+
+    @include media(sm) {
+      margin-top: 32px;
+    }
+  }
+
+  &__list {
+    @include list-reset;
+    display: grid;
+    grid-template-columns: repeat(3, 415px);
+    gap: 68px 19px;
+    margin-top: 172px;
+
+    @include media(lg) {
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 100px;
+    }
+
+    @include media(md) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px 20px;
+      margin-top: 60px;
+    }
+
+    @include media(sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  // Карточки в макете сдвинуты на 1px то влево, то вправо
+  &__item {
+    position: relative;
+  }
+
+  &__item:nth-child(4),
+  &__item:nth-child(9) {
+    left: -1px;
+  }
+
+  &__item:nth-child(5),
+  &__item:nth-child(8) {
+    left: 1px;
+  }
+
+  // У каждой карточки в макете свои отступы текста (от верха и левого края карточки)
+  &__item:nth-child(1) {
+    --card-x: 13px; --card-title: 264px; --card-text: 349px; --card-text-w: 296px; --card-price: 451px;
+  }
+
+  &__item:nth-child(2) {
+    --card-x: 19px; --card-title: 264px; --card-text: 343px; --card-text-w: 341px; --card-price: 451px;
+  }
+
+  &__item:nth-child(3) {
+    --card-x: 24px; --card-title: 264px; --card-text: 349px; --card-text-w: 341px; --card-price: 451px;
+  }
+
+  &__item:nth-child(4) {
+    --card-x: 13px; --card-title: 265px; --card-text: 348px; --card-text-w: 296px; --card-price: 455px;
+  }
+
+  &__item:nth-child(5) {
+    --card-x: 20px; --card-title: 265px; --card-text: 348px; --card-text-w: 296px; --card-price: 455px;
+  }
+
+  &__item:nth-child(6) {
+    --card-x: 24px; --card-title: 265px; --card-text: 348px; --card-text-w: 296px; --card-price: 455px;
+  }
+
+  &__item:nth-child(7) {
+    --card-x: 14px; --card-title: 246px; --card-text: 329px; --card-text-w: 363px; --card-price: 441px;
+  }
+
+  &__item:nth-child(8) {
+    --card-x: 19px; --card-title: 246px; --card-text: 329px; --card-text-w: 279px; --card-price: 435px;
+  }
+
+  &__item:nth-child(9) {
+    --card-x: 24px; --card-title: 246px; --card-text: 329px; --card-text-w: 362px; --card-price: 433px;
+  }
+
+  // В нижнем ряду фото в макете на 1px правее карточки
+  &__item:nth-child(n+7) .service-card__image {
+    transform: translateX(1px);
+  }
+
+  @include media(lg) {
+    &__item:nth-child(n) {
+      left: 0;
+    }
+
+    &__item:nth-child(n+7) .service-card__image {
+      transform: none;
+    }
+  }
+
+  // Сообщение, если поиск ничего не нашёл
+  &__empty {
+    margin-top: 60px;
+    font-size: 24px;
+    font-weight: 500;
+    color: $color-dark;
+    text-align: center;
+  }
+}

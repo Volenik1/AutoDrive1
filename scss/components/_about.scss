@@ -1,0 +1,70 @@
+// =============================================
+// Блок: about («О сервисе AutoDrive», 746px)
+// =============================================
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.about {
+  padding: 20px 0 21px;
+
+  @include media(md) {
+    padding: 48px 0 40px;
+  }
+
+  &__inner {
+    display: grid;
+    grid-template-columns: 549px 1fr;
+    align-items: start;
+    column-gap: 31px;
+
+    @include media(lg) {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    @include media(md) {
+      grid-template-columns: 1fr;
+      row-gap: 32px;
+    }
+  }
+
+  &__content {
+    padding-top: 45px;
+
+    @include media(md) {
+      padding-top: 0;
+    }
+  }
+
+  &__title {
+    @include heading(52px);
+    max-width: 300px;
+
+    @include media(sm) {
+      font-size: 36px;
+    }
+  }
+
+  &__text {
+    margin-top: 136px;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 40px;
+    color: $color-text;
+
+    @include media(md) {
+      margin-top: 28px;
+    }
+
+    @include media(sm) {
+      font-size: 18px;
+      line-height: 30px;
+    }
+  }
+
+  &__image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: $radius-card;
+  }
+}

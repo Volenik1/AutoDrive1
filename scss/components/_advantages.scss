@@ -1,0 +1,88 @@
+// =============================================
+// Блок: advantages («Почему выбирают AutoDrive?»)
+// =============================================
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.advantages {
+  padding: 55px 0 93px;
+
+  @include media(md) {
+    padding: 40px 0 56px;
+  }
+
+  &__inner {
+    display: grid;
+    grid-template-columns: 561px 1fr;
+    align-items: start;
+    column-gap: 163px;
+
+    @include media(lg) {
+      grid-template-columns: 1fr 1fr;
+      column-gap: 60px;
+    }
+
+    @include media(md) {
+      grid-template-columns: 1fr;
+      row-gap: 40px;
+    }
+  }
+
+  &__image {
+    width: 100%;
+    margin-top: 37px;
+    margin-left: -1px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: $radius-button;
+
+    @include media(md) {
+      margin-top: 0;
+    }
+  }
+
+  &__title {
+    @include heading(52px);
+    position: relative;
+    padding-bottom: 28px;
+
+    // Линия под заголовком
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 1px;
+      width: 271px;
+      height: 1.5px;
+      background-color: $color-primary;
+    }
+
+    @include media(sm) {
+      font-size: 34px;
+    }
+  }
+
+  &__list {
+    margin: 64px 0 0 1px;
+    padding-left: 36px;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 50px;
+    color: $color-link;
+    list-style: disc;
+
+    @include media(sm) {
+      margin-top: 32px;
+      font-size: 18px;
+      line-height: 36px;
+    }
+  }
+
+  &__button {
+    margin-top: 70px;
+
+    @include media(sm) {
+      margin-top: 32px;
+    }
+  }
+}

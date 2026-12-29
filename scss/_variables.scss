@@ -1,0 +1,35 @@
+
+
+// Шрифт
+$font-main: 'Inter', Arial, sans-serif;
+
+// Цвета
+$color-primary: #2f6fcf;        // кнопки, логотип, футер, бейдж скидки
+$color-hover: #6214a5;          // кнопки и меню при наведении
+$color-dark: #163e7a;           // заголовки
+$color-text: #5095fd;           // абзацы на первом экране и в «О нас»
+$color-link: #448efd;           // меню, списки, текст карточек
+$color-text-light: #77aeff;     // текст в блоке акции
+$color-muted: #a7a7a7;          // ссылки футера и карточки при наведении
+$color-black: #000000;
+$color-white: #ffffff;
+$color-bg: #e4f0ff;             // светло-голубой фон секций
+$color-search-bg: #fffcfc;
+
+$container-width: 1285px;
+$container-padding: 20px;
+
+// Скругления
+$radius-card: 25px;
+$radius-button: 30px;
+$radius-small-button: 28px;
+
+// Брейкпоинты (max-width)
+$breakpoints: (
+  lg: 1340px,
+  md: 992px,
+  sm: 576px,
+);
+
+// Время смены цвета при наведении
+$hover-duration: 0.2s;

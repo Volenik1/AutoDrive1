@@ -1,0 +1,75 @@
+// =============================================
+// Блок: contacts («Наши контакты» + карта)
+// =============================================
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.contacts {
+  padding: 46px 0 69px;
+
+  @include media(md) {
+    padding: 48px 0 56px;
+  }
+
+  &__title {
+    @include heading(52px, 40px);
+    margin-left: -3px;
+
+    @include media(md) {
+      margin-left: 0;
+    }
+
+    @include media(sm) {
+      font-size: 36px;
+    }
+  }
+
+  &__list {
+    @include list-reset;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 89px;
+
+    @include media(md) {
+      grid-template-columns: 1fr;
+      margin-top: 40px;
+    }
+  }
+
+  .contact-card__value:not(a) { letter-spacing: -0.2px; }
+
+  // Координаты из макета, от левого верхнего угла карточки
+  &__item:nth-child(1) {
+    --icon-x: 93px; --icon-y: 38px; --title-x: 144px; --title-y: 37px; --value-x: 63px; --value-y: 132px;
+  }
+
+  &__item:nth-child(2) {
+    --icon-x: 63px; --icon-y: 38px; --title-x: 118px; --title-y: 37px; --value-x: 103px; --value-y: 140px;
+  }
+
+  &__item:nth-child(3) {
+    --icon-x: 29px; --icon-y: 34px; --title-x: 142px; --title-y: 34px; --value-x: 147px; --value-y: 137px;
+  }
+
+  &__map {
+    height: 487px;
+    margin-top: 78px;
+    overflow: hidden;
+    background-color: #d9d9d9;
+    border-radius: $radius-card;
+
+    @include media(md) {
+      height: 360px;
+      margin-top: 40px;
+    }
+  }
+
+  &__map-frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+}
+

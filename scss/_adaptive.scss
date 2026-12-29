@@ -1,0 +1,71 @@
+.button:hover, .button:focus-visible { color: white; }
+.service-card { height: 100%; min-height: 500px; }
+.service-card__image { flex: none; }
+// В макете для 415 × 500 точка отсчёта цены задана от верха карточки.
+// Сохраняем гибкий отступ над ценой и резервируем место под строку 29 px.
+@media (min-width: 1341px) {
+  .service-card__body { padding-bottom: calc(500px - var(--card-price, 451px) - 29px); }
+  .service-card__price { line-height: 29px; }
+}
+.service-card__price { margin-top: auto; padding-top: 20px; }
+.service-card:hover { background: #f5f9ff; }
+.button { max-width: 100%; }
+@media (max-width: 1340px) {
+  .service-card { min-height: 440px; }
+  .service-card__body { padding: 24px 18px 20px; }
+  .service-card__title { margin: 0; min-height: 2.4em; line-height: 1.2; }
+  .service-card__text { margin-top: 14px; }
+  .service-card__price { margin-inline: 0; }
+  .service-card__title, .service-card__text, .service-card__price { font-size: clamp(18px, 2.1vw, 24px); overflow-wrap: anywhere; }
+  .contact-card { height: auto; min-height: 210px; padding-bottom: 24px; overflow-wrap: anywhere; }
+}
+@media (max-width: 360px) {
+  .header__inner { justify-content: center; gap: 12px; }
+}
+// Неразрывный дефис в номере телефона должен использовать ту же гарнитуру, что и цифры.
+@font-face {
+ font-family: Inter;
+ src: url('../fonts/inter-extra-wght-normal.woff2') format('woff2');
+ font-weight: 100 900;
+ font-display: swap;
+ unicode-range: U+2011;
+}
+@font-face {
+ font-family: Inter;
+ src: url('../fonts/inter-latin-wght-normal.woff2') format('woff2');
+ font-weight: 100 900;
+ font-display: swap;
+}
+@font-face {
+ font-family: Inter;
+ src: url('../fonts/inter-cyrillic-wght-normal.woff2') format('woff2');
+ font-weight: 100 900;
+ font-display: swap;
+ unicode-range: U+0400-045F, U+0490-0491, U+2116;
+}
+@media (max-width: 1340px) and (min-width: 993px) {
+ .steps__list { column-gap: min(60px, 4vw); }
+}
+@media (max-width: 576px) {
+ .promo__visual, .promo__image { max-width: 100%; }
+}
+@media (max-width: 992px) {
+ .promo__visual { right: auto; }
+}
+@media (max-width: 576px) {
+ .promo__image--tire { max-width: calc(100% - 50px); }
+ .promo__image--wheel { max-width: calc(100% - 25px); }
+}
+
+.service-card { position: relative; }
+.service-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 25px;
+}
+.service-card__link:focus-visible::after {
+  outline: 3px solid #163e7a;
+  outline-offset: -4px;
+}

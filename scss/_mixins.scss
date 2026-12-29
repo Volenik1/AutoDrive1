@@ -1,0 +1,43 @@
+
+@use 'sass:map';
+@use 'variables' as *;
+
+// Медиа-запрос по имени брейкпоинта: @include media(md) { ... }
+@mixin media($name) {
+  @media (max-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+// Сброс стилей списка
+@mixin list-reset {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Центрирование флексом
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Заголовок из макета: Inter ExtraBold
+@mixin heading($size: 52px, $line-height: normal) {
+  margin: 0;
+  font-size: $size;
+  font-weight: 800;
+  line-height: $line-height;
+  color: $color-dark;
+}
+
+// Смена цвета при наведении (без движений и увеличений)
+@mixin hover($property, $value) {
+  transition: #{$property} $hover-duration;
+
+  &:hover,
+  &:focus-visible {
+    #{$property}: $value;
+  }
+}
